@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: avery-usdc
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: RECEIVING_WALLET
+        value: 7iXwytg65cYc7fLuVAHKmpWscJUMFC8dusZrpwud86XS
+      - key: SOLANA_RPC_URL
+        sync: false
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: DB_PATH
+        value: /var/data/avery.sqlite
+    disk:
+      name: avery-data
+      mountPath: /var/data
+      sizeGB: 1
