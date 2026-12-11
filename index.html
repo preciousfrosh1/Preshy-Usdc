@@ -1,43 +1,137 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AVERY USDC — Complete Payment</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRESHY USDC — Complete Payment</title>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+
 <main class="shell">
-  <header class="brand"><span class="brand-mark">A</span><span>AVERY <b>USDC</b></span></header>
+
+  <header class="brand">
+    <span class="brand-mark">P</span>
+    <span>PRESHY <b>USDC</b></span>
+  </header>
+
   <section class="card">
     <div class="eyebrow">SECURE CRYPTO CHECKOUT</div>
     <h1>Complete Payment</h1>
     <p class="sub">Simple and secure USDC payments.</p>
-    <div class="network"><span class="sol-dot"></span><span>USDC on Solana</span><span class="badge">MAINNET</span></div>
-    <label class="label">SELECT AMOUNT</label>
-    <div class="presets">
-      <button data-amount="10">$10</button><button data-amount="15">$15</button><button data-amount="20">$20</button>
+
+    <div class="network">
+      <span class="sol-dot"></span>
+      <span>USDC on Solana</span>
+      <span class="badge">MAINNET</span>
     </div>
+
+    <label class="label">SELECT AMOUNT</label>
+
+    <div class="presets">
+      <button data-amount="10">$10</button>
+      <button data-amount="15">$15</button>
+      <button data-amount="20">$20</button>
+    </div>
+
     <label class="label" for="amount">OR ENTER AMOUNT (USD)</label>
-    <div class="amount-wrap"><span>$</span><input id="amount" inputmode="decimal" placeholder="0.00" autocomplete="off"></div>
-    <button id="pay" class="pay">Pay Now <span>→</span></button>
-    <p class="fine">Payments are made in genuine USDC on Solana. The amount received must match your order.</p>
-    <div class="secure">♧ &nbsp; Blockchain-verified payments</div>
+
+    <div class="amount-wrap">
+      <span>$</span>
+      <input id="amount" inputmode="decimal"
+      placeholder="0.00" autocomplete="off">
+    </div>
+
+    <button id="pay" class="pay">
+      Pay Now <span>→</span>
+    </button>
+
+    <p class="fine">
+      Payments are made in genuine USDC on Solana.
+      The amount received must match your order.
+    </p>
+
+    <div class="secure">
+      ♧ &nbsp; Blockchain-verified payments
+    </div>
   </section>
-  <footer>AVERY USDC · Independent payment page</footer>
+
+  <footer>PRESHY USDC · Independent payment page</footer>
+
 </main>
+
 <div id="modal" class="overlay hidden">
+
   <section class="checkout">
+
     <button id="close" class="close" aria-label="Close">×</button>
-    <div class="eyebrow">YOUR PAYMENT</div><h2>Send USDC</h2>
+
+    <div style="text-align:right;font-size:12px;margin-bottom:12px;color:#777;">
+      Payment expires in
+      <b id="timer" style="font-size:13px;color:#d97706;">30:00</b>
+    </div>
+
+    <p id="timer-message" class="muted" style="font-size:11px;margin-top:0;">
+      Please complete your payment within 30 minutes.
+    </p>
+
+    <div class="eyebrow">YOUR PAYMENT</div>
+    <h2>Send USDC</h2>
+
     <div class="total" id="total">$0.00</div>
-    <p class="muted">Send this exact amount of USDC using the <b>Solana</b> network.</p>
-    <div class="detail"><small>ORDER REFERENCE</small><div id="order"></div></div>
-    <div class="detail"><small>RECEIVING SOLANA ADDRESS</small><div class="address" id="wallet"></div><button id="copy" class="copy">Copy address</button></div>
-    <a class="cashapp" href="https://cash.app/" target="_blank" rel="noopener">Open Cash App ↗</a>
-    <p class="warning">In Cash App, choose the USDC send/withdraw option and send on Solana. This link opens Cash App but cannot prefill the recipient or amount. Check the network and address carefully before confirming.</p>
-    <div id="status" class="status">Waiting for your confirmed on-chain payment…</div>
+
+    <p class="muted">
+      Send this exact amount of USDC using the <b>Solana</b> network.
+    </p>
+
+    <div class="detail">
+      <small>ORDER REFERENCE</small>
+      <div id="order"></div>
+    </div>
+
+    <div class="detail">
+      <small>SCAN TO VIEW WALLET ADDRESS</small>
+
+      <div id="qrcode" style="
+        display:flex;
+        justify-content:center;
+        padding:15px;
+        background:#fff;
+        border-radius:10px;
+        margin:12px auto;
+      "></div>
+
+      <small>RECEIVING SOLANA ADDRESS</small>
+      <div class="address" id="wallet"></div>
+
+      <button id="copy" class="copy">Copy address</button>
+    </div>
+
+    <a class="cashapp"
+       href="https://cash.app/"
+       target="_blank"
+       rel="noopener">
+      Open Cash App ↗
+    </a>
+
+    <p class="warning">
+      In Cash App, choose the USDC send/withdraw option
+      and send on Solana. This link opens Cash App but
+      cannot prefill the recipient or amount. Check the
+      network and address carefully before confirming.
+    </p>
+
+    <div id="status" class="status">
+      Waiting for your confirmed on-chain payment…
+    </div>
+
     <div id="tx" class="tx"></div>
+
   </section>
 </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="/app.js"></script>
-</body></html>
+
+</body>
+</html>
