@@ -38,7 +38,6 @@
     </div>
 
     <button id="pay" class="pay">Pay Now <span>→</span></button>
-
     <p class="fine">Payments are made in genuine USDC on Solana. The amount received must match your order.</p>
     <div class="secure">♧ &nbsp; Blockchain-verified payments</div>
   </section>
@@ -51,8 +50,17 @@
     <button id="close" class="close" aria-label="Close">×</button>
 
     <div class="eyebrow">YOUR PAYMENT</div>
-    <h2>Send USDC</h2>
 
+    <div style="text-align:right;font-size:12px;margin-bottom:12px;color:#777;">
+      Payment expires in
+      <b id="timer" style="font-size:13px;color:#d97706;">30:00</b>
+    </div>
+
+    <p id="timer-message" class="muted" style="font-size:11px;margin-top:0;">
+      Please complete your payment within 30 minutes.
+    </p>
+
+    <h2>Send USDC</h2>
     <div class="total" id="total">$0.00</div>
 
     <p class="muted">
@@ -70,12 +78,6 @@
       <small>RECEIVING SOLANA ADDRESS</small>
       <div class="address" id="wallet"></div>
       <button id="copy" class="copy">Copy address</button>
-    </div>
-
-    <div class="detail" style="text-align:center;">
-      <small>TIME REMAINING</small>
-      <div id="timer" style="font-size:28px;font-weight:bold;margin-top:8px;">30:00</div>
-      <p id="timer-message" class="muted">Please complete your payment within 30 minutes.</p>
     </div>
 
     <a class="cashapp" href="https://cash.app/" target="_blank" rel="noopener">
